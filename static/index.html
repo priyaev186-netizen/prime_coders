@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SOC Threat Dashboard | Hack Malenadu '26</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <h1>Aegis<span>Engine</span></h1>
+            </div>
+            <nav>
+                <a href="#" class="active">Live Dashboard</a>
+                <a href="#">Incidents</a>
+                <a href="#">Threat Intel</a>
+                <a href="#">Playbooks</a>
+            </nav>
+            <div class="sys-status">
+                <div class="status-indicator live"></div>
+                <span>System Online</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header Metrics -->
+            <header class="top-metrics">
+                <div class="metric-card glass-panel">
+                    <h3>Ingestion Rate</h3>
+                    <div class="metric-value"><span id="eps-val">0</span> <span class="metric-unit">ev/s</span></div>
+                    <div class="metric-chart" id="ingestion-chart"></div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <h3>Total Events Processed</h3>
+                    <div class="metric-value" id="total-val">0</div>
+                </div>
+                <div class="metric-card glass-panel critical-metric">
+                    <h3>Critical Threats Detected</h3>
+                    <div class="metric-value critical-text" id="critical-val">0</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Alerts Stream -->
+                <div class="alerts-section glass-panel">
+                    <div class="section-header">
+                        <h2>Active Threat Stream</h2>
+                        <div class="badge">Live</div>
+                    </div>
+                    <div class="alerts-container" id="alerts-container">
+                        <!-- Alerts will be injected here -->
+                        <div class="empty-state">Waiting for signals across network and endpoint layers...</div>
+                    </div>
+                </div>
+
+                <!-- Explanation / Playbook Panel -->
+                <div class="playbook-section glass-panel">
+                    <div class="section-header">
+                        <h2>Threat Analysis & Playbook</h2>
+                    </div>
+                    <div class="playbook-content" id="playbook-content">
+                        <div class="empty-state">Select an alert to view AI-driven reasoning and dynamic playbook.</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Threat Alert Template -->
+    <template id="alert-template">
+        <div class="alert-card">
+            <div class="bg-glow"></div>
+            <div class="alert-top">
+                <span class="severity-badge"></span>
+                <span class="alert-time"></span>
+            </div>
+            <h3 class="threat-title"></h3>
+            <p class="threat-summary"></p>
+            <p class="mitre-tag"></p>
+        </div>
+    </template>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
